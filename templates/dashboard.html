@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · {{ school.name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/star-logo.jpg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dash-body">
+  <header class="nav">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <img src="{{ url_for('static', filename='images/star-logo.jpg') }}" alt="Star Kids logo" />
+      <span>
+        <strong>Star Kids</strong>
+        <small>{{ user.name }} · {{ user.role }}</small>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="{{ url_for('home') }}">Website</a>
+      <a href="{{ url_for('dashboard') }}">Classes</a>
+      {% if user.role == 'admin' %}<a href="{{ url_for('people') }}">People</a>{% endif %}
+    </nav>
+    <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+  </header>
+  <main class="dash-main">
+    {% for msg in get_flashed_messages() %}
+    <p class="flash">{{ msg }}</p>
+    {% endfor %}
+    <header class="dash-head">
+      <p class="kicker">Assignments by class</p>
+      <h1>
+        {% if user.role == 'student' %}
+          Your class work
+        {% elif user.role == 'teacher' %}
+          Classes you teach
+        {% else %}
+          Nursery to Fifth
+        {% endif %}
+      </h1>
+      <p>
+        {% if user.role == 'admin' %}
+          Open a class heading to post or review work. Add teachers and students under People, and choose which classes each teacher may use.
+        {% elif user.role == 'teacher' %}
+          Press a class heading to give homework. Students in that class will see it when they sign in.
+        {% else %}
+          Press your class heading to read the work your teacher has posted.
+        {% endif %}
+      </p>
+    </header>
+    <div class="class-dash-grid">
+      {% for c in cards %}
+      <a class="class-dash-card" href="{{ url_for('class_board', slug=c.slug) }}">
+        <img src="{{ url_for('static', filename='images/' + c.image) }}" alt="" />
+        <div>
+          <h2>{{ c.name }}</h2>
+          <p>{{ c.ages }}</p>
+          <p class="count">{{ c.assignment_count }} assignment{{ 's' if c.assignment_count != 1 else '' }}</p>
+        </div>
+      </a>
+      {% else %}
+      <p class="flash">No classes are attached to this login yet. Ask the office admin to assign you.</p>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

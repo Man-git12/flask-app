@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>People · {{ school.name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/star-logo.jpg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dash-body">
+  <header class="nav">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <img src="{{ url_for('static', filename='images/star-logo.jpg') }}" alt="Star Kids logo" />
+      <span>
+        <strong>Star Kids</strong>
+        <small>{{ user.name }} · admin</small>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="{{ url_for('home') }}">Website</a>
+      <a href="{{ url_for('dashboard') }}">Classes</a>
+      <a href="{{ url_for('people') }}">People</a>
+    </nav>
+    <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+  </header>
+  <main class="dash-main">
+    {% for msg in get_flashed_messages() %}
+    <p class="flash">{{ msg }}</p>
+    {% endfor %}
+    <header class="dash-head">
+      <p class="kicker">Office controls</p>
+      <h1>Who may use the dashboard</h1>
+      <p>Add a teacher, then tick the classes they are allowed to post to. Students only see the class you pick for them.</p>
+    </header>
+
+    <form class="assign-form" method="post">
+      <input type="hidden" name="action" value="create" />
+      <h2>Add a person</h2>
+      <label>Full name <input name="name" required /></label>
+      <label>Username <input name="username" required /></label>
+      <label>Password <input name="password" required minlength="4" /></label>
+      <label>Role
+        <select name="role" id="role-select">
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+          <option value="admin">Office admin</option>
+        </select>
+      </label>
+      <label>Student’s class
+        <select name="class_name">
+          {% for n in class_names %}
+          <option>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <fieldset>
+        <legend>Teacher may post to</legend>
+        {% for n in class_names %}
+        <label class="check"><input type="checkbox" name="teacher_classes" value="{{ n }}" /> {{ n }}</label>
+        {% endfor %}
+      </fieldset>
+      <button class="btn btn-hot" type="submit">Save person</button>
+    </form>
+
+    <section class="people-list">
+      <h2>Everyone on the system</h2>
+      {% for p in people %}
+      <article class="person-card">
+        <div>
+          <h3>{{ p.name }}</h3>
+          <p><code>{{ p.username }}</code> · {{ p.role }}{% if p.class_name %} · {{ p.class_name }}{% endif %}</p>
+          {% if p.role == 'teacher' %}
+          <p>Classes: {{ (teacher_map.get(p.id) or ['none yet']) | join(', ') }}</p>
+          {% endif %}
+        </div>
+        {% if p.role == 'teacher' %}
+        <form method="post" class="mini-assign">
+          <input type="hidden" name="action" value="assign" />
+          <input type="hidden" name="teacher_id" value="{{ p.id }}" />
+          {% for n in class_names %}
+          <label class="check"><input type="checkbox" name="teacher_classes" value="{{ n }}" {% if n in (teacher_map.get(p.id) or []) %}checked{% endif %} /> {{ n }}</label>
+          {% endfor %}
+          <button class="btn btn-ghost" type="submit">Update classes</button>
+        </form>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ level.name }} · {{ school.name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/star-logo.jpg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dash-body">
+  <header class="nav">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <img src="{{ url_for('static', filename='images/star-logo.jpg') }}" alt="Star Kids logo" />
+      <span>
+        <strong>Star Kids</strong>
+        <small>{{ user.name }} · {{ user.role }}</small>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="{{ url_for('home') }}">Website</a>
+      <a href="{{ url_for('dashboard') }}">Classes</a>
+      {% if user.role == 'admin' %}<a href="{{ url_for('people') }}">People</a>{% endif %}
+    </nav>
+    <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+  </header>
+  <main class="dash-main">
+    <p><a class="back" href="{{ url_for('dashboard') }}">← All classes</a></p>
+    {% for msg in get_flashed_messages() %}
+    <p class="flash">{{ msg }}</p>
+    {% endfor %}
+    <header class="dash-head">
+      <p class="kicker">Class board</p>
+      <h1>{{ level.name }}</h1>
+      <p>{{ level.focus }}</p>
+    </header>
+
+    {% if can_post %}
+    <form class="assign-form" method="post">
+      <h2>Post an assignment</h2>
+      <p>Students in {{ level.name }} will see this as soon as you save it.</p>
+      <label>Title
+        <input name="title" required maxlength="120" placeholder="e.g. Telugu rhyme for Friday" />
+      </label>
+      <label>What should the children do?
+        <textarea name="description" rows="4" required maxlength="800" placeholder="Write the work in plain language a parent can read aloud."></textarea>
+      </label>
+      <label>Due date (optional)
+        <input name="due_date" type="date" />
+      </label>
+      <button class="btn btn-hot" type="submit">Publish to the class</button>
+    </form>
+    {% endif %}
+
+    <section class="work-list">
+      <h2>Work for this class</h2>
+      {% for a in work %}
+      <article class="work-card">
+        <h3>{{ a.title }}</h3>
+        <p class="meta">Posted by {{ a.teacher_name }} · {{ a.created_at[:10] }}{% if a.due_date %} · Due {{ a.due_date }}{% endif %}</p>
+        <p>{{ a.description }}</p>
+        {% if user.role == 'admin' or a.created_by == user.id %}
+        <form method="post" action="{{ url_for('delete_assignment', aid=a.id) }}" onsubmit="return confirm('Remove this assignment?');">
+          <button class="btn-text" type="submit">Remove</button>
+        </form>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="empty">No assignments yet. {% if can_post %}Use the form above to give the first piece of work.{% else %}Your teacher has not posted work here yet.{% endif %}</p>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

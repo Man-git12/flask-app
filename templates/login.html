@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login · {{ school.name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/star-logo.jpg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dash-body">
+  <header class="nav">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='images/star-logo.jpg') }}" alt="Star Kids logo" />
+      <span>
+        <strong>Star Kids</strong>
+        <small>Class dashboard</small>
+      </span>
+    </a>
+    <a class="nav-cta" href="{{ url_for('home') }}">Back to website</a>
+  </header>
+  <main class="login-wrap">
+    <form class="login-card" method="post">
+      <p class="kicker">Staff, teachers &amp; students</p>
+      <h1>Sign in to the class dashboard</h1>
+      <p>Teachers post homework for a class. Students open their class and read it. The office admin decides who may teach which class.</p>
+      {% if error %}<p class="flash bad">{{ error }}</p>{% endif %}
+      <label>Username
+        <input name="username" required autocomplete="username" />
+      </label>
+      <label>Password
+        <input name="password" type="password" required autocomplete="current-password" />
+      </label>
+      <button class="btn btn-hot" type="submit">Sign in</button>
+      <aside class="hint">
+        <strong>Ready-made logins</strong>
+        <p>Office admin: <code>admin</code> / <code>admin123</code></p>
+        <p>Teacher: <code>teacher</code> / <code>teacher123</code></p>
+        <p>Student (First Class): <code>student</code> / <code>student123</code></p>
+      </aside>
+    </form>
+  </main>
+</body>
+</html>

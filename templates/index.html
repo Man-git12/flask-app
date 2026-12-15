@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ school.name }} · Shambunipet, Warangal</title>
+  <meta name="description" content="Starkids Public School, Vishwanath Colony, Shambunipet, Warangal. English-medium Nursery to Fifth Class. Admissions 2026–27. Recognised by the Government of Telangana." />
+  <link rel="icon" href="{{ url_for('static', filename='images/star-logo.jpg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="fx-layer" aria-hidden="true">
+    <span class="float-chip c1">A</span>
+    <span class="float-chip c2">1</span>
+    <span class="float-chip c3">★</span>
+    <span class="float-chip c4">క</span>
+    <span class="float-chip c5">5</span>
+    <span class="float-chip c6">+</span>
+    <span class="float-chip c1">B</span>
+    <span class="float-chip c2">★</span>
+    <span class="float-chip c3">2</span>
+    <span class="float-chip c4">ఆ</span>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img src="{{ url_for('static', filename='images/star-logo.jpg') }}" alt="Star Kids logo" />
+      <span>
+        <strong>Star Kids</strong>
+        <small>Public School · since {{ school.since }}</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu">☰</button>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#classes">Nursery–Fifth</a>
+      <a href="#life">School life</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#contact">Contact</a>
+      {% if me %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      {% else %}
+      <a href="{{ url_for('login') }}">Staff / student login</a>
+      {% endif %}
+    </nav>
+    <a class="nav-cta" href="{{ url_for('dashboard') if me else url_for('login') }}">{{ 'Open dashboard' if me else 'Class dashboard' }}</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="kicker">{{ school.recognition }}</p>
+        <h1>
+          <span class="te">{{ school.tagline_te }}</span>
+          Welcome to <em>Starkids Public School</em>
+        </h1>
+        <p class="lede">
+          An English-medium neighbourhood school in Vishwanath Colony, Shambunipet,
+          Warangal. We teach <strong>Nursery through Fifth Class</strong> with
+          individual attention, Vedic Maths, abacus, and a staff that speaks the
+          language of the home as well as the language of the classroom.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-hot" href="#admissions">Start admission</a>
+          <a class="btn btn-ghost" href="#gallery">See our campus</a>
+        </div>
+        <p class="hero-meta">
+          {{ school.hours }} · Call
+          <a href="tel:+919848906224">98489 06224</a>
+        </p>
+      </div>
+      <div class="hero-stage reveal" style="--d:0.15s">
+        <canvas id="campus-3d" aria-label="3D model of the Star Kids school building"></canvas>
+        <p class="stage-caption">Star Kids campus · Vishwanath Colony</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="School at a glance">
+      <article class="stat reveal"><b data-count="2009">0</b><span>Founded</span></article>
+      <article class="stat reveal"><b data-count="6">0</b><span>Classes, Nursery to Fifth</span></article>
+      <article class="stat reveal"><b data-count="17">0</b><span>Years with Warangal families</span></article>
+      <article class="stat reveal"><b>TS</b><span>Govt. recognised</span></article>
+    </section>
+
+    <section id="about" class="panel about">
+      <div class="split">
+        <div class="copy reveal">
+          <p class="kicker">About the school</p>
+          <h2>A small English-medium school with a long memory of this street.</h2>
+          <p>
+            Star Kids Public School opened in {{ school.since }} in Vishwanath Colony,
+            opposite the Nagamaiah Temple arch. Founder and President
+            <strong>M. S. Ramachary</strong>, a retired gazetted headmaster, built it
+            as a place where primary children would be known by name — not filed
+            through a crowd.
+          </p>
+          <p>
+            Director <strong>Dr. P. Shrujana</strong> and Secretary
+            <strong>M. Sridhar</strong> keep that promise: experienced teachers who
+            work in Telugu and English, audio-visual classrooms, Vedic Maths and
+            abacus, extra-curricular hours, regular parent–teacher meetings, and
+            transport for families who need it.
+          </p>
+          <p>
+            We are a co-educational school, recognised by the Government of
+            Telangana. The 2026–27 academic year is open from Nursery to Fifth Class.
+            Walk in on a working day, or send an enquiry below. Someone from the
+            office will call you back.
+          </p>
+          <ul class="pill-row">
+            <li>English medium</li>
+            <li>Telugu as a living subject</li>
+            <li>Nursery – Fifth</li>
+            <li>Shambunipet, Warangal</li>
+          </ul>
+        </div>
+        <div class="photo-stack">
+          <img class="reveal" src="{{ url_for('static', filename='images/campus-building.jpg') }}" alt="Red Star Kids Public School signboard on the main block" />
+          <img class="reveal" src="{{ url_for('static', filename='images/class-photo.jpg') }}" alt="Students of Star Kids lined up in the courtyard" />
+          <img class="reveal" src="{{ url_for('static', filename='images/event-assembly.jpg') }}" alt="National day assembly at Star Kids Public School" />
+        </div>
+      </div>
+    </section>
+
+    <section id="classes" class="panel classes">
+      <header class="section-head reveal">
+        <p class="kicker">The school we run</p>
+        <h2>Nursery to Fifth. One clear path from first play to fifth-class confidence.</h2>
+        <p>Each year has its own room, its own teacher, and a curriculum written for that age — not a watered-down high school syllabus.</p>
+      </header>
+      <div class="class-grid">
+        {% for c in school.classes %}
+        <article class="class-card reveal" style="--i:{{ loop.index }}">
+          <img src="{{ url_for('static', filename='images/' + c.image) }}" alt="{{ c.name }} at Starkids Public School" />
+          <div>
+            <p class="class-num">{{ '%02d' % loop.index }}</p>
+            <h3>{{ c.name }}</h3>
+            <p class="muted">{{ c.ages }}</p>
+            <p>{{ c.focus }}</p>
+            <ul>
+              {% for p in c.points %}
+              <li>{{ p }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="life" class="panel life">
+      <header class="section-head reveal">
+        <p class="kicker">How the day feels</p>
+        <h2>What we promised on the school notice — and still keep.</h2>
+      </header>
+      <div class="feature-grid">
+        <article class="feature hot reveal">
+          <img src="{{ url_for('static', filename='images/kids-learning.jpg') }}" alt="Children following a projected lesson" />
+          <h3>Audio-visual classrooms</h3>
+          <p>Lessons use the board and the screen. Maps, stories and sums appear as pictures before they become notes.</p>
+        </article>
+        <article class="feature cyan reveal">
+          <img src="{{ url_for('static', filename='images/hero-student.jpg') }}" alt="Child with an abacus" />
+          <h3>Vedic Maths &amp; Abacus</h3>
+          <p>From Class 1, children meet number through beads and pattern, then through written method. Speed is a by-product of understanding.</p>
+        </article>
+        <article class="feature gold reveal">
+          <img src="{{ url_for('static', filename='images/yoga-performance.jpg') }}" alt="Yoga demonstration by Star Kids students" />
+          <h3>Yoga, art and stage</h3>
+          <p>Cultural hours, yoga and craft sit on the timetable. A primary school that never sings is only half a school.</p>
+        </article>
+        <article class="feature pink reveal">
+          <img src="{{ url_for('static', filename='images/certificate-day.jpg') }}" alt="Teachers presenting certificates" />
+          <h3>Every child is noticed</h3>
+          <p>Classes are kept small on purpose. Teachers work in Telugu and English so no child is lost between home and school.</p>
+        </article>
+        <article class="feature lime reveal">
+          <img src="{{ url_for('static', filename='images/award-ceremony.jpg') }}" alt="Parents and staff at a school function" />
+          <h3>Parent–teacher meetings</h3>
+          <p>We do not wait for a crisis. Families are invited in, report cards are explained, and next steps are agreed together.</p>
+        </article>
+        <article class="feature orange reveal">
+          <img src="{{ url_for('static', filename='images/school-bus.jpg') }}" alt="Children on a joyful outing" />
+          <h3>Transport &amp; outings</h3>
+          <p>School transport is available. We also take children on local visits so Warangal itself becomes a classroom.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="leaders panel">
+      <header class="section-head reveal">
+        <p class="kicker">People you will meet</p>
+        <h2>The three names on the office door.</h2>
+      </header>
+      <div class="leader-grid">
+        {% for p in school.leaders %}
+        <article class="leader reveal">
+          <img src="{{ url_for('static', filename='images/' + p.photo) }}" alt="{{ p.name }}, {{ p.role }}" />
+          <h3>{{ p.name }}</h3>
+          <p class="role">{{ p.role }}</p>
+          <p>{{ p.qual }}</p>
+          <a href="tel:+91{{ p.phone }}">{{ p.phone }}</a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="gallery" class="panel gallery">
+      <header class="section-head reveal">
+        <p class="kicker">Photographs from the campus</p>
+        <h2>The school as it actually looks.</h2>
+        <p>These pictures live in our local gallery database and on this campus — not on a stock website.</p>
+      </header>
+      <div class="gallery-grid">
+        {% for item in gallery %}
+        <figure class="g-card reveal" data-full="{{ url_for('static', filename='images/' + item.image) }}" data-title="{{ item.title }}" data-desc="{{ item.description }}">
+          <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.title }}" />
+          <figcaption>
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.description }}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="admissions" class="panel admissions">
+      <div class="admit-wrap">
+        <div class="copy reveal">
+          <p class="kicker">Admissions 2026–27</p>
+          <h2>Bring the child. Bring the last report card. We will do the rest in one visit.</h2>
+          <p>
+            Admissions are open for <strong>Nursery through Fifth Class</strong>
+            for the 2026–27 year. English is the medium of instruction. Telugu is taught
+            with care. Seats are limited because we refuse overcrowded rooms.
+          </p>
+          <ol class="steps">
+            <li><strong>Call or walk in</strong> on a working day between 9:00 AM and 4:00 PM.</li>
+            <li><strong>Meet the office</strong> with the child’s Aadhaar, a passport photograph, the previous class marksheet or TC if transferring, and a parent’s ID.</li>
+            <li><strong>A short interaction</strong> with the child — not an entrance exam designed to frighten six-year-olds.</li>
+            <li><strong>Fee and uniform details</strong> are given in writing at the desk. No surprise lists later.</li>
+          </ol>
+          <p class="fine">Office mobiles: 98489 06224 · 90597 51233</p>
+        </div>
+        <form class="enquiry reveal" id="enquiry-form">
+          <h3>Send an enquiry</h3>
+          <p>The message is stored at the school. We will telephone you.</p>
+          <label>Parent / guardian name
+            <input name="parent_name" required maxlength="80" autocomplete="name" />
+          </label>
+          <label>Mobile number
+            <input name="phone" required maxlength="15" inputmode="tel" autocomplete="tel" />
+          </label>
+          <label>Child’s name
+            <input name="child_name" maxlength="80" />
+          </label>
+          <label>Class applying for
+            <select name="class_applying">
+              {% for c in school.classes %}
+              <option value="{{ c.name }}">{{ c.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>Anything we should know
+            <textarea name="message" rows="3" maxlength="400"></textarea>
+          </label>
+          <button class="btn btn-hot" type="submit">Submit enquiry</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="panel contact">
+      <header class="section-head reveal">
+        <p class="kicker">Visit us</p>
+        <h2>Vishwanath Colony, Shambunipet — look for the red Star Kids board.</h2>
+      </header>
+      <div class="contact-grid">
+        <address class="vcard reveal">
+          <strong>{{ school.name }}</strong>
+          <p>{{ school.address_line }}</p>
+          <p>{{ school.locality }}</p>
+          <p>{{ school.hours }}</p>
+          <p>Closed Sunday</p>
+          <p>
+            <a href="tel:+919848906224">98489 06224</a><br />
+            <a href="tel:+919059751233">90597 51233</a>
+          </p>
+        </address>
+        <div class="map-card reveal">
+          <img src="{{ url_for('static', filename='images/campus-front.jpg') }}" alt="Ground-floor entrance of Star Kids Public School" />
+          <img src="{{ url_for('static', filename='images/campus-entrance.jpg') }}" alt="School shutter and signboard at the gate" />
+          <a class="btn btn-ghost" href="https://maps.google.com/?q={{ school.map_query | urlencode }}" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="{{ url_for('static', filename='images/star-logo.jpg') }}" alt="" />
+    <div>
+      <strong>{{ school.name }}</strong>
+      <p>{{ school.tagline_te }} · {{ school.recognition }} · Since {{ school.since }}</p>
+      <p>Vishwanath Colony, Shambunipet, Warangal · Cell 98489 06224</p>
+    </div>
+    <p class="tiny">Local website. Gallery photographs are stored in SQLite on this computer.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <div>
+      <h3></h3>
+      <p></p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/three.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/school3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

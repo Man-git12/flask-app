@@ -1,0 +1,6 @@
+__pycache__
+*.pyc
+.cursor
+starkids.db
+prepare_assets.py
+start.bat
